@@ -1,5 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+    /* --- Page Preloader --- */
+    const preloader = document.getElementById('page-preloader');
+    const preloaderDelay = 1500; // milliseconds (1.5s)
+    if (preloader) {
+        setTimeout(() => {
+            preloader.classList.add('is-hidden');
+            setTimeout(() => preloader.remove(), 500);
+        }, preloaderDelay);
+    }
+
     /* --- DarkVeil WebGL2 Background --- */
     (() => {
         const settings = {
@@ -484,23 +494,25 @@ document.addEventListener('DOMContentLoaded', () => {
         const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*';
         let iteration = 0;
 
-        const scrambleInterval = setInterval(() => {
-            subtitleEl.innerHTML = finalText
-                .split('')
-                .map((char, index) => {
-                    if (char === ' ' || char === '.') return char;
-                    if (index < iteration) return char;
-                    const rand = chars[Math.floor(Math.random() * chars.length)];
-                    return `<span class="decrypted-char">${rand}</span>`;
-                })
-                .join('');
+        setTimeout(() => {
+            const scrambleInterval = setInterval(() => {
+                subtitleEl.innerHTML = finalText
+                    .split('')
+                    .map((char, index) => {
+                        if (char === ' ' || char === '.') return char;
+                        if (index < iteration) return char;
+                        const rand = chars[Math.floor(Math.random() * chars.length)];
+                        return `<span class="decrypted-char">${rand}</span>`;
+                    })
+                    .join('');
 
-            if (iteration >= finalText.length) {
-                clearInterval(scrambleInterval);
-                subtitleEl.textContent = finalText;
-            }
-            iteration += 0.5;
-        }, 30);
+                if (iteration >= finalText.length) {
+                    clearInterval(scrambleInterval);
+                    subtitleEl.textContent = finalText;
+                }
+                iteration += 0.5;
+            }, 30);
+        }, preloader ? preloaderDelay : 0);
     }
 
     /* --- React Bits: SpotlightCard Cursor Tracking --- */
