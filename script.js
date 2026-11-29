@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* --- Page Preloader --- */
     const preloader = document.getElementById('page-preloader');
-    const preloaderDelay = 1500; // milliseconds (1.5s)
+    const preloaderDelay = 1000; // milliseconds (1.5s)
     if (preloader) {
         setTimeout(() => {
             preloader.classList.add('is-hidden');
