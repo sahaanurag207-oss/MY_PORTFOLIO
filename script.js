@@ -1,5 +1,21 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+    const themeToggle = document.querySelector('.theme-toggle');
+    if (themeToggle instanceof HTMLButtonElement) {
+        const icon = themeToggle.querySelector('i');
+        const setDarkMode = (isDark) => {
+            document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+            themeToggle.setAttribute('aria-pressed', String(isDark));
+            themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+            icon?.classList.toggle('fa-moon', !isDark);
+            icon?.classList.toggle('fa-sun', isDark);
+        };
+
+        themeToggle.addEventListener('click', () => {
+            setDarkMode(document.documentElement.dataset.theme !== 'dark');
+        });
+    }
+
     /* --- Page Preloader --- */
     const preloader = document.getElementById('page-preloader');
     const preloaderDelay = 1000; // milliseconds (1.5s)
