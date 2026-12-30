@@ -1,6 +1,6 @@
 # Anurag - Personal Portfolio Website
 
-A clean, modern, and responsive personal portfolio website built to showcase software development projects, technical skills, education, and competitive programming achievements.
+A responsive personal portfolio showcasing software development projects, technical skills, education, and competitive programming achievements, styled with neo-brutalist contrast and Swiss-inspired editorial structure.
 
 ---
 
@@ -32,7 +32,7 @@ A clean, modern, and responsive personal portfolio website built to showcase sof
 ## 🛠️ Built With
 
 - **HTML5:** Semantic site structure
-- **CSS3:** Responsive layout, Glassmorphism design elements, and custom animations
+- **CSS3:** Responsive layouts, bold borders, hard shadows, and editorial typography
 - **JavaScript:** Client-side interactivity and navigation handling
 - **Deployment:** [Vercel](https://vercel.com/)
 
