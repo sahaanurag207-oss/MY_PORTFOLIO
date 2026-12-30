@@ -346,6 +346,8 @@ document.addEventListener('DOMContentLoaded', () => {
         let raf = 0;
         let last = 0;
         let visible = true;
+        let isScrolling = false;
+        let scrollEndTimer = 0;
 
         const render = () => {
             const presence = state.intro * state.intro * state.intro * (state.intro * (state.intro * 6 - 15) + 10);
@@ -410,7 +412,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const frame = now => {
             raf = 0;
-            if (!visible || document.hidden) return;
+            if (!visible || document.hidden || isScrolling) {
+                last = 0;
+                return;
+            }
             const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
             last = now;
             const moving = !settings.paused;
@@ -454,6 +459,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const wake = () => {
             if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame);
         };
+
+        window.addEventListener('scroll', () => {
+            isScrolling = true;
+            window.clearTimeout(scrollEndTimer);
+            scrollEndTimer = window.setTimeout(() => {
+                isScrolling = false;
+                last = 0;
+                wake();
+            }, 120);
+        }, { passive: true });
 
         const resize = () => {
             const width = Math.max(1, container.clientWidth);
