@@ -806,7 +806,6 @@ textarea:focus-visible {
 /* Unified Icon Normalization across Cards and Headings */
 .skill-group-title i,
 .project-icon i,
-.cert-card i,
 .award-card i {
     display: inline-flex;
     align-items: center;
@@ -1133,15 +1132,13 @@ textarea:focus-visible {
     outline-offset: 4px;
 }
 
-/* Certifications & Awards Grid Styles */
-.certifications-grid,
+/* Awards Grid Styles */
 .awards-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     gap: 2rem;
 }
 
-.cert-card,
 .award-card {
     background: var(--panel-soft);
     border: 1px solid rgba(202, 217, 239, 0.1);
@@ -1156,7 +1153,6 @@ textarea:focus-visible {
     box-shadow: var(--shadow-soft);
 }
 
-.cert-card:hover,
 .award-card:hover {
     transform: translateY(-3px);
     background: rgba(7, 10, 15, 0.9);
@@ -1164,7 +1160,6 @@ textarea:focus-visible {
     box-shadow: var(--shadow-accent);
 }
 
-.cert-card i,
 .award-card i {
     width: 2.75rem;
     height: 2.75rem;
@@ -1176,13 +1171,11 @@ textarea:focus-visible {
     margin-bottom: 1.1rem;
 }
 
-.cert-card h3,
 .award-card h3 {
     font-size: 1.25rem;
     margin-bottom: 0.75rem;
 }
 
-.cert-card p,
 .award-card p {
     color: var(--text-muted);
     font-size: 0.95rem;
@@ -1789,7 +1782,6 @@ textarea:focus-visible {
 .skill-group,
 .timeline-content,
 .project-card,
-.cert-card,
 .award-card,
 .contact-form {
     border: 2px solid var(--text-color);
@@ -1809,7 +1801,6 @@ textarea:focus-visible {
 
 .skill-group:hover,
 .project-card:hover,
-.cert-card:hover,
 .award-card:hover {
     transform: translate(-3px, -3px);
     border-color: var(--text-color);
@@ -1819,7 +1810,6 @@ textarea:focus-visible {
 
 .skill-group-title i,
 .project-icon,
-.cert-card i,
 .award-card i {
     border: 2px solid var(--text-color);
     border-radius: 0;
@@ -1911,7 +1901,6 @@ textarea:focus-visible {
 }
 
 .project-card h3,
-.cert-card h3,
 .award-card h3 {
     font-size: 1.4rem;
 }
@@ -1919,7 +1908,6 @@ textarea:focus-visible {
 .project-details,
 .project-metric,
 .project-note,
-.cert-card p,
 .award-card p {
     color: var(--text-muted);
 }
@@ -1952,12 +1940,10 @@ textarea:focus-visible {
     box-shadow: 5px 5px 0 var(--accent-color);
 }
 
-.cert-card,
 .award-card {
     padding: 1.75rem;
 }
 
-.cert-card:nth-child(even),
 .award-card:nth-child(even) {
     background: #e9f0da;
 }

@@ -517,7 +517,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* --- React Bits: SpotlightCard Cursor Tracking --- */
     const spotlightCards = document.querySelectorAll(
-        '.project-card, .skill-group, .cert-card, .award-card, .timeline-content'
+        '.project-card, .skill-group, .award-card, .timeline-content'
     );
     spotlightCards.forEach(card => {
         card.classList.add('spotlight-card');
@@ -727,7 +727,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const revealElements = document.querySelectorAll(
-        '.section-title, .skill-group, .timeline-item, .project-card, .cert-card, .award-card, .contact-container'
+        '.section-title, .skill-group, .timeline-item, .project-card, .award-card, .contact-container'
     );
 
     revealElements.forEach(el => {

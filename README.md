@@ -23,7 +23,6 @@ A responsive personal portfolio showcasing software development projects, techni
   - *Sandsight* (SIH landing page presenting a camera-based grain mapping concept)
   - *Calculator* (interactive scientific calculator with a glassmorphism interface)
   - *Moon Crescent* (CSS-only visual animation)
-- **Certifications & Courses:** Google Cloud Platform learning, Hack The Box cybersecurity exploration, and Python programming development.
 - **Awards & Profiles:** Current profile links for LeetCode and Codeforces, plus community involvement (ISTE Member).
 - **Contact:** A contact form that opens a prefilled email draft, plus social links (GitHub, LinkedIn, Email).
 
