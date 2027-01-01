@@ -19,7 +19,7 @@ A responsive personal portfolio showcasing software development projects, techni
 - **Projects:** Live demos and project links for:
   - *Skin Lesion Classification* (ConvNeXt-based academic image classification project; 87.98% evaluation accuracy across seven lesion categories; not a medical diagnostic tool)
   - *Movie Search Engine* (React app with debounced search, API data, and saved favorites)
-  - *Fresh Store* (responsive grocery storefront with persistent cart behavior)
+  - *Fresh Store* (responsive grocery storefront with persistent cart behavior, developed during the ASR Tech Solutions internship)
   - *Sandsight* (SIH landing page presenting a camera-based grain mapping concept)
   - *Calculator* (interactive scientific calculator with a glassmorphism interface)
   - *Moon Crescent* (CSS-only visual animation)
@@ -33,6 +33,7 @@ A responsive personal portfolio showcasing software development projects, techni
 - **HTML5:** Semantic site structure
 - **CSS3:** Responsive layouts, bold borders, hard shadows, and editorial typography
 - **JavaScript:** Client-side interactivity and navigation handling
+- **Theme:** Automatically switches to dark mode from 6 PM to 6 AM local time, with a manual override
 - **Deployment:** [Vercel](https://vercel.com/)
 
 ---

@@ -3,15 +3,46 @@ document.addEventListener('DOMContentLoaded', () => {
     const themeToggle = document.querySelector('.theme-toggle');
     if (themeToggle instanceof HTMLButtonElement) {
         const icon = themeToggle.querySelector('i');
+        const themeColorMeta = document.querySelector('meta[name="theme-color"]');
         const setDarkMode = (isDark) => {
             document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
             themeToggle.setAttribute('aria-pressed', String(isDark));
             themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+            themeColorMeta?.setAttribute('content', isDark ? '#171714' : '#f4f0e7');
             icon?.classList.toggle('fa-moon', !isDark);
             icon?.classList.toggle('fa-sun', isDark);
         };
 
+        let manualOverrideUntil = 0;
+        const isAfterSunset = () => {
+            const hour = new Date().getHours();
+            return hour >= 18 || hour < 6;
+        };
+        const nextAutomaticChange = () => {
+            const now = new Date();
+            const next = new Date(now);
+            if (now.getHours() >= 18) {
+                next.setDate(next.getDate() + 1);
+                next.setHours(6, 0, 0, 0);
+            } else if (now.getHours() < 6) {
+                next.setHours(6, 0, 0, 0);
+            } else {
+                next.setHours(18, 0, 0, 0);
+            }
+            return next.getTime();
+        };
+        const syncAutomaticTheme = () => {
+            if (Date.now() < manualOverrideUntil) return;
+            manualOverrideUntil = 0;
+            setDarkMode(isAfterSunset());
+        };
+
+        syncAutomaticTheme();
+        window.setInterval(syncAutomaticTheme, 60_000);
+        document.addEventListener('visibilitychange', syncAutomaticTheme);
+
         themeToggle.addEventListener('click', () => {
+            manualOverrideUntil = nextAutomaticChange();
             setDarkMode(document.documentElement.dataset.theme !== 'dark');
         });
     }
